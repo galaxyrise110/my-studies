@@ -1,0 +1,47 @@
+-- 1. СОЗДАНИЕ ТАБЛИЦЫ "Клиенты"
+CREATE TABLE "Клиенты" (
+    "ID_Клиента" SERIAL PRIMARY KEY,
+    "ФИО" VARCHAR(255) NOT NULL,
+    "Серия_и_номер_паспорта" VARCHAR(255) NOT NULL UNIQUE,
+    "Телефон" VARCHAR(50) NOT NULL,
+    "Название_организации" VARCHAR(255) NULL,
+    "ИНН_организации" VARCHAR(20) NULL,
+    UNIQUE ("ИНН_организации")
+);
+
+-- 2. СОЗДАНИЕ ТАБЛИЦЫ "Номера"
+CREATE TABLE "Номера" (
+    "ID_Номера" SERIAL PRIMARY KEY,
+    "Номер_комнаты" VARCHAR(10) NOT NULL UNIQUE,
+    "Вместимость" INTEGER NOT NULL,
+    "Класс" VARCHAR(100) NOT NULL,
+    "Цена" DECIMAL(10, 2) NOT NULL,
+    "Статус" VARCHAR(50) NOT NULL
+);
+
+-- 3. СОЗДАНИЕ ТАБЛИЦЫ "Бронирование"
+CREATE TABLE "Бронирование" (
+    "ID_Брони" SERIAL PRIMARY KEY,
+    "ID_Клиента" INTEGER NOT NULL,
+    "ID_Номера" INTEGER NOT NULL,
+    "Планируемая_дата_заезда" DATE NOT NULL,
+    "Планируемая_дата_выезда" DATE NOT NULL,
+    "Статус" BOOLEAN NOT NULL,
+    CONSTRAINT "fk_бронирование_клиент" FOREIGN KEY ("ID_Клиента") REFERENCES "Клиенты"("ID_Клиента"),
+    CONSTRAINT "fk_бронирование_номер" FOREIGN KEY ("ID_Номера") REFERENCES "Номера"("ID_Номера")
+);
+
+-- 4. СОЗДАНИЕ ТАБЛИЦЫ "Проживание" (БЕЗ отдельного ID_Проживания!)
+CREATE TABLE "Проживание" (
+    "ID_Клиента" INTEGER NOT NULL,
+    "ID_Номера" INTEGER NOT NULL,
+    "Дата_заезда" DATE NOT NULL,
+    "Дата_выезда" DATE NOT NULL,
+    "ID_Брони" INTEGER NULL,
+    PRIMARY KEY ("ID_Клиента", "ID_Номера", "Дата_заезда"),
+    CONSTRAINT "fk_проживание_клиент" FOREIGN KEY ("ID_Клиента") REFERENCES "Клиенты"("ID_Клиента"),
+    CONSTRAINT "fk_проживание_номер" FOREIGN KEY ("ID_Номера") REFERENCES "Номера"("ID_Номера"),
+    CONSTRAINT "fk_проживание_бронирование" FOREIGN KEY ("ID_Брони") REFERENCES "Бронирование"("ID_Брони")
+);
+
+SELECT 'Все таблицы успешно созданы в базе hotel!' AS "Результат";

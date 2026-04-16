@@ -1,0 +1,10 @@
+single|2
+single|2
+single|1
+single|0
+single|1
+multiple|0,1
+multiple|1,2
+multiple|0,1
+text|-1
+text|765
